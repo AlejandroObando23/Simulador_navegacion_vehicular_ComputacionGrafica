@@ -73,7 +73,6 @@ namespace CircuitLab.UI
             panel.Controls.Add(Theme.Label("Escala del vehículo", 238, 22)); vehicleScale.DecimalPlaces = 1; vehicleScale.Increment = .1m; panel.Controls.Add(vehicleScale);
             carButton = Theme.Button("Color del vehículo", ChooseVehicleColor, 232); panel.Controls.Add(carButton); panel.Controls.Add(metrics);
 
-            AddTab("02   Líneas", new LineLab()); AddTab("03   Circunferencias y relleno", new RegionLab()); AddTab("04   Bézier", new CurveLab());
             var threeD = new TabPage("05   Perspectiva"); var pl = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 2, ColumnCount = 1 };
             pl.RowStyles.Add(new RowStyle(SizeType.Absolute, 85)); pl.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
             var cameraBar = Theme.Flow(); cameraBar.Controls.Add(Theme.Label("Cámara: giro (°)", 105)); cameraBar.Controls.Add(yaw); cameraBar.Controls.Add(Theme.Label("Inclinación (°)", 103)); cameraBar.Controls.Add(pitch); cameraBar.Controls.Add(Theme.Label("Distancia focal", 105)); cameraBar.Controls.Add(focal);
@@ -94,10 +93,9 @@ namespace CircuitLab.UI
             canvas.MouseDown += CanvasDown; canvas.MouseMove += CanvasMove; canvas.MouseUp += CanvasUp;
             canvas.MouseDoubleClick += (s, e) => { if (tool.SelectedIndex == 5) FinishPolygon(); };
             KeyDown += KeysDown;
-            tabs.SelectedIndexChanged += (s, e) => { if (tabs.SelectedIndex == 4) RenderPerspective(); };
+            tabs.SelectedIndexChanged += (s, e) => { if (tabs.SelectedIndex == 1) RenderPerspective(); };
             timer.Tick += Tick; timer.Start(); simulation.Loop = true; Sync(); UpdateHint(); Rebuild();
         }
-        private void AddTab(string name, Control content) { var page = new TabPage(name); content.Dock = DockStyle.Fill; page.Controls.Add(content); tabs.TabPages.Add(page); }
         private void Sync()
         {
             syncing = true; pathType.SelectedIndex = (int)circuit.PathKind; closed.Checked = circuit.Closed; clipping.Checked = circuit.ClipEnabled; roadWidth.Value = circuit.RoadWidth; vehicleScale.Value = (decimal)circuit.VehicleScale; syncing = false;
@@ -136,7 +134,7 @@ namespace CircuitLab.UI
             }
             canvas.Present(s);
             status.Text = string.Format("{0}   ·   Recorrido {1:0.0} / {2:0.0} px   ·   Orientación {3:0.0}°   ·   {4}", simulation.Running ? "EN MARCHA" : "EN PAUSA", simulation.Travel, simulation.Length, simulation.Angle * 180 / Math.PI, "Ctrl+Z deshacer · Enter cerrar polígono · Supr eliminar punto · Esc cancelar");
-            if (tabs.SelectedIndex == 4) RenderPerspective();
+            if (tabs.SelectedIndex == 1) RenderPerspective();
         }
         private void RenderPerspective() { if (path != null) perspective.Present(PerspectiveRenderer.Render(path, circuit, simulation, (double)yaw.Value * Math.PI / 180, (double)pitch.Value * Math.PI / 180, (double)focal.Value)); }
         private void StartSimulation()
@@ -233,7 +231,7 @@ namespace CircuitLab.UI
         private void Export()
         {
             using (var dialog = new SaveFileDialog { Filter = "Imagen PNG|*.png", FileName = "circuito.png" })
-                if (dialog.ShowDialog(this) == DialogResult.OK) try { if (tabs.SelectedIndex == 4) perspective.Export(dialog.FileName); else canvas.Export(dialog.FileName); } catch (Exception ex) { Theme.Error(this, ex); }
+                if (dialog.ShowDialog(this) == DialogResult.OK) try { if (tabs.SelectedIndex == 1) perspective.Export(dialog.FileName); else canvas.Export(dialog.FileName); } catch (Exception ex) { Theme.Error(this, ex); }
         }
         public void SaveSmokeImages(string folder)
         {
