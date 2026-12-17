@@ -39,10 +39,18 @@
     <Compile Include="Rendering\Surface.cs" />
     <Compile Include="Rendering\SceneRenderer.cs" />
     <Compile Include="UI\Theme.cs" />
-    <Compile Include="UI\MainForm.cs" />
-    <Compile Include="UI\LineLab.cs" />
-    <Compile Include="UI\RegionLab.cs" />
-    <Compile Include="UI\CurveLab.cs" />
+    <Compile Include="UI\MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\LineLab.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\RegionLab.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\CurveLab.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

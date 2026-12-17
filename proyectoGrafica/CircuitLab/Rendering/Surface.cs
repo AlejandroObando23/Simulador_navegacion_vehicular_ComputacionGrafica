@@ -9,6 +9,7 @@ using CircuitLab.Core;
 
 namespace CircuitLab.Rendering
 {
+    //cpmentarios
     public sealed class Surface
     {
         public PixelBuffer Buffer { get; private set; }

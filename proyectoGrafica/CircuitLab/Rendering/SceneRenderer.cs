@@ -4,6 +4,7 @@ using CircuitLab.Core;
 
 namespace CircuitLab.Rendering
 {
+    //comentarios
     public static class Palette
     {
         public const int Background = unchecked((int)0xFFF5F7F4), Grid = unchecked((int)0xFFDCE5DF), Ink = unchecked((int)0xFF203D42), Teal = unchecked((int)0xFF078675), Orange = unchecked((int)0xFFF37B50), Blue = unchecked((int)0xFF397BD0), White = unchecked((int)0xFFFFFFFF);
