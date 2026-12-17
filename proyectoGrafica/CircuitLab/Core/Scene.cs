@@ -6,6 +6,7 @@ using System.Runtime.Serialization.Json;
 
 namespace CircuitLab.Core
 {
+    //comentarios 
     public enum ShapeKind { Line, Circle, Ellipse, Polygon }
     public enum PathKind { Polyline, Bezier, BSpline }
     [DataContract]

@@ -3,6 +3,8 @@ using System.Collections.Generic;
 
 namespace CircuitLab.Core
 {
+
+    //comentarios
     public enum LineMethod { Direct, Dda, Bresenham }
     public enum CircleMethod { Midpoint, Bresenham, Parametric }
     public sealed class LineStep
