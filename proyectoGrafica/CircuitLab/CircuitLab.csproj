@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{8E619881-1062-4795-AB84-752A9BEEA7D9}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>CircuitLab</RootNamespace>
+    <AssemblyName>CircuitLab</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <LangVersion>7.2</LangVersion>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Runtime.Serialization" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Core\Geometry.cs" />
+    <Compile Include="Core\Raster.cs" />
+    <Compile Include="Core\Curves.cs" />
+    <Compile Include="Core\Clipping.cs" />
+    <Compile Include="Core\Scene.cs" />
+    <Compile Include="Rendering\Surface.cs" />
+    <Compile Include="Rendering\SceneRenderer.cs" />
+    <Compile Include="UI\Theme.cs" />
+    <Compile Include="UI\MainForm.cs" />
+    <Compile Include="UI\LineLab.cs" />
+    <Compile Include="UI\RegionLab.cs" />
+    <Compile Include="UI\CurveLab.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

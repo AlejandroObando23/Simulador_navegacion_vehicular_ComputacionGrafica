@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <OutputType>Exe</OutputType><AssemblyName>CircuitLab.Tests</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion><LangVersion>7.2</LangVersion>
+    <OutputPath>bin\$(Configuration)\</OutputPath><Optimize>true</Optimize>
+    <ProjectGuid>{3C0A6C71-AE19-403E-A1E6-FB243DE9FAE1}</ProjectGuid>
+  </PropertyGroup>
+  <ItemGroup><Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Drawing"/></ItemGroup>
+  <ItemGroup><Compile Include="CoreTests.cs"/></ItemGroup>
+  <ItemGroup><ProjectReference Include="..\CircuitLab\CircuitLab.csproj"><Project>{8E619881-1062-4795-AB84-752A9BEEA7D9}</Project><Name>CircuitLab</Name></ProjectReference></ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
