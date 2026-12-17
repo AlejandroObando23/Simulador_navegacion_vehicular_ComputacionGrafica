@@ -4,6 +4,7 @@ using System.Windows.Forms;
 
 namespace CircuitLab.UI
 {
+    //comentarios
     public static class Theme
     {
         public static readonly Color Ink = Color.FromArgb(32, 61, 66), Teal = Color.FromArgb(7, 134, 117), Muted = Color.FromArgb(99, 119, 122), Paper = Color.FromArgb(247, 249, 247);
